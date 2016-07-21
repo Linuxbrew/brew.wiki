@@ -49,3 +49,12 @@ rm -rf ~/.traveling-ruby
 brew update
 brew doctor
 ```
+
+
+## Dealing with locale errors
+If GCC fails to install due to locale issues, retry after setting the following:
+```sh
+LC_ALL=en_US.UTF-8
+LANG=en_US.UTF-8
+LANGUAGE=en_US.UTF-8
+```
