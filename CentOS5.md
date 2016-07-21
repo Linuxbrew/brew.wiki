@@ -40,7 +40,6 @@ curl --insecure https://curl.haxx.se/ca/cacert-2016-04-20.pem -o ~/.cache/Homebr
 
 # Install dependencies of Linuxbrew
 brew install gcc git ruby
-git ruby
 brew test gcc
 
 # Remove Traveling Ruby
@@ -49,12 +48,4 @@ rm -rf ~/.traveling-ruby
 # Update Linuxbrew
 brew update
 brew doctor
-```
-
-## Dealing with locale errors
-If GCC fails to install due to locale issues, retry after setting the following:
-```sh
-LC_ALL=en_US.UTF-8
-LANG=en_US.UTF-8
-LANGUAGE=en_US.UTF-8
 ```
