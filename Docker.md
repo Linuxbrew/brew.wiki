@@ -28,8 +28,8 @@ brew install hello && brew test -v hello; brew remove hello
 ```
 
 [Docker]: https://www.docker.com/
-[installation]: http://brew.sh/linuxbrew/#installation
-[Linuxbrew]: http://brew.sh/linuxbrew/
+[installation]: http://linuxbrew.sh/#installation
+[Linuxbrew]: http://linuxbrew.sh/
 [Ubuntu]: http://www.ubuntu.com/
 [Vagrant]: http://www.vagrantup.com/
 [VirtualBox]: https://www.virtualbox.org/

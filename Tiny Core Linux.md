@@ -29,7 +29,7 @@ brew install hello && brew test -v hello; brew remove hello
 
 [boot2docker]: http://boot2docker.io/
 [Docker]: https://www.docker.com/
-[installation]: http://brew.sh/linuxbrew/#installation
-[Linuxbrew]: http://brew.sh/linuxbrew/
+[installation]: http://linuxbrew.sh/#installation
+[Linuxbrew]: http://linuxbrew.sh/
 [Tiny Core Linux]: http://tinycorelinux.net/
 [VirtualBox]: https://www.virtualbox.org/
