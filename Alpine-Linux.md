@@ -5,7 +5,7 @@ docker run -it alpine /bin/sh
 
 # Install dependencies
 apk update
-apk add bash curl git libc6-compat ncurses ruby ruby-irb sudo
+apk add bash curl file git libc6-compat ncurses ruby ruby-irb sudo
 ln -s /lib /lib64
 
 # Create the Linuxbrew user
