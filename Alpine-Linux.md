@@ -1,23 +1,32 @@
 # Install Linuxbrew on Alpine Linux
 
+### Start alpine docker image
 ```sh
 docker run -it alpine /bin/sh
+```
 
-# Install dependencies
+### Install dependencies
+```sh
 apk update
 apk add bash curl file git libc6-compat ncurses ruby ruby-irb sudo
 ln -s /lib /lib64
+```
 
-# Create the Linuxbrew user
+### Create a user
+```sh
 adduser -D -s /bin/bash linuxbrew
 echo 'linuxbrew ALL=(ALL) NOPASSWD:ALL' >>/etc/sudoers
 su -l linuxbrew
+```
 
-# Install Linuxbrew/brew
+### Install Linuxbrew/brew
+```sh
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
+```
 
-# Update Linuxbrew
+### Update Linuxbrew
+```sh
 brew update
 brew doctor
 ```
