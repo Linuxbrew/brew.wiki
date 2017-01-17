@@ -6,7 +6,7 @@ https://github.com/Linuxbrew/homebrew-core/blob/master/circle.yml
 * These CI runs time out after one hour (Travis) and two hours (Circle), and so are not complete. We do however test every formula that had a merge conflict, which includes every formula that was previously bottled for Linuxbrew.
 * runs Ubuntu 12 on Travis and Ubuntu 14 on Circle. Different versions by design choice to ensure that bottles built on Ubuntu 14 can run on Ubuntu 12.
 
-# Current limitations
+## Current limitations
 * does not run continously (ie needs to be triggered by PR's)
 * therefore, never tests formulas that are in homebrew but not yet modified to work in linuxbrew
 
