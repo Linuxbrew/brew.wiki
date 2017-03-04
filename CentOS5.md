@@ -20,6 +20,7 @@ PATH=$HOME/.traveling-ruby/bin:$PATH
 
 # Install Linuxbrew/brew
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
+# Ignore the error message Error: Git must be installed and in your PATH!
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
 
 # Tap Linuxbrew/core
@@ -36,7 +37,7 @@ ln -s /usr/bin/g++44 ~/.linuxbrew/bin/g++-4.4
 
 # Download cacert.pm for openssl and curl to work around the error:
 # curl: (51) SSL: certificate subject name 'anja.haxx.se' does not match target host name 'curl.haxx.se'
-curl --insecure https://curl.haxx.se/ca/cacert-2016-04-20.pem -o ~/.cache/Homebrew/openssl--cacert-2016-04.pem
+curl --insecure https://curl.haxx.se/ca/cacert-2017-01-18.pem -o ~/.cache/Homebrew/openssl--cacert-2017-01.pem
 
 # Install dependencies of Linuxbrew
 brew install gcc git ruby
