@@ -40,7 +40,7 @@ ln -s /usr/bin/g++44 ~/.linuxbrew/bin/g++-4.4
 curl --insecure https://curl.haxx.se/ca/cacert-2017-01-18.pem -o ~/.cache/Homebrew/openssl--cacert-2017-01.pem
 
 # Install dependencies of Linuxbrew
-brew install gcc git ruby
+brew install gcc file-formula git ruby
 brew test gcc
 
 # Remove Traveling Ruby
