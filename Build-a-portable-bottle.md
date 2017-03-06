@@ -41,6 +41,7 @@ brew test-bot --ci-upload --keep-old
 Or upload the bottle to Bintray using `curl`.
 
 ```sh
+version=$(brew list --versions binutils | sed 's/.* //')
 curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1"
 ```
 
