@@ -7,35 +7,45 @@ Build a portable bottle for `binutils`.
 ```sh
 export HOMEBREW_NO_AUTO_UPDATE=1
 brew install --build-bottle binutils
-brew bottle binutils
+brew install file-formula
+brew bottle --json binutils
 ````
 
 Add the `sha256` of the bottle to the `binutils` formula.
 
 ```sh
-brew edit binutils
+git config --global user.name LinuxbrewTestBot
+git config --global user.email testbot@linuxbrew.sh
+brew bottle --merge --write binutils-*.x86_64_linux.bottle.json
 ```
 
 Test the bottle.
 
 ```sh
-version=$(brew list --versions binutils | sed 's/.* //')
-brew remove binutils
-brew install ./binutils-$version.x86_64_linux.bottle.tar.gz
+brew remove --ignore-dependencies binutils
+brew install ./binutils-*.x86_64_linux.bottle.tar.gz
+brew install ruby # Fix Error: cannot load such file -- test/unit/assertions
 brew test binutils
 ```
 
-Upload the bottle to Bintray.
+Upload the bottle to Bintray using `brew test-bot`.
+
+```sh
+export BINTRAY_USER=linuxbrewtestbot
+export BINTRAY_KEY=...
+brew test-bot --ci-upload
+```
+
+Or upload the bottle to Bintray using `curl`.
 
 ```sh
 curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1"
 ```
 
-
 Commit and push the formula to GitHub.
 
 ```sh
-git commit binutils.rb -m"binutils: update $version bottle for Linuxbrew.
+git commit --amend binutils.rb -m"binutils: update $version bottle for Linuxbrew.
 
 This portable bottle was built using glibc 2.5 on CentOS 5."
 git push
