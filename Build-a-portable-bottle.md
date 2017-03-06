@@ -14,6 +14,7 @@ brew bottle --json binutils
 Add the `sha256` of the bottle to the `binutils` formula.
 
 ```sh
+brew install git
 git config --global user.name LinuxbrewTestBot
 git config --global user.email testbot@linuxbrew.sh
 brew bottle --merge --write --keep-old binutils-*.x86_64_linux.bottle.json
