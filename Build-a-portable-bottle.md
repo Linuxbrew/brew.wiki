@@ -16,7 +16,7 @@ Add the `sha256` of the bottle to the `binutils` formula.
 ```sh
 git config --global user.name LinuxbrewTestBot
 git config --global user.email testbot@linuxbrew.sh
-brew bottle --merge --write binutils-*.x86_64_linux.bottle.json
+brew bottle --merge --write --keep-old binutils-*.x86_64_linux.bottle.json
 ```
 
 Test the bottle.
@@ -33,7 +33,8 @@ Upload the bottle to Bintray using `brew test-bot`.
 ```sh
 export BINTRAY_USER=linuxbrewtestbot
 export BINTRAY_KEY=...
-brew test-bot --ci-upload
+export CIRCLE_PR_NUMBER=...
+brew test-bot --ci-upload --keep-old
 ```
 
 Or upload the bottle to Bintray using `curl`.
