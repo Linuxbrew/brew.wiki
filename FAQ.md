@@ -1,6 +1,7 @@
-# I get an error message: `curl: (77) error setting certificate verify locations`
+Problem: `curl: (77) error setting certificate verify locations`
+---
 
-`curl` is not able to establish a secure connection. To use an insecure connection for both `curl` and `git`, run:
+**Solution**: This error message indicates that `curl` is not able to establish a secure connection. To use an insecure connection for both `curl` and `git`, run:
 
 ```sh
 echo insecure >> ~/.curlrc
