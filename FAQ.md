@@ -9,6 +9,6 @@ git config --global http.sslVerify false
 To undo these changes and use a secure connection again, run:
 
 ```sh
-sed -i 's/\<insecure\>//g' ~/.curlrc
+sed -i '/^insecure$/d' ~/.curlrc
 git config --global http.sslVerify true
 ```
