@@ -1,8 +1,10 @@
 ##  Why install in `/home/linuxbrew/.linuxbrew`?
 
-Some software does not like to be moved to a different directory after it has been installed. The precompiled binary bottles of non-relocatable formulae can only be used when Linuxbrew is installed in `/home/linuxbrew/.linuxbrew`, otherwise they must be built from source.
+**Problem**: Formulae are built from source even though bottles are available
 
-See also the following Homebrew documentation, but replace the Homebrew macOS default directory of `/usr/local` with the Linuxbrew default directory of `/home/linuxbrew/.linuxbrew`.
+**Explanation**: Some software does not like to be moved to a different directory after it has been built from source. Frequently, this is caused by hard-coded links to other libraries and/or components of the same software suite. The binary bottles that Linuxbrew provides are built in the environment where Linuxbrew is installed in `/home/linuxbrew/.linuxbrew`. Therefore, if any component of the software (executable, text file, libraries) hard-codes this address into itself, Linuxbrew marks this bottle as *non-relocatable*. As the name suggests, such a bottle can not be *poured* (that is, installed) into anything else but `/home/linuxbrew/.linuxbrew`. Hence, if your Linuxbrew is installed in a different location, it will not use non-relocatable bottles and will build software from source. Note, that your Linuxbrew will still be able to use relocatable bottles.
+
+Please refer to the following pages on Homebrew documentation. Replace the default Homebrew macOS directory of `/usr/local` with the Linuxbrew default directory of `/home/linuxbrew/.linuxbrew`.
 
 + http://docs.brew.sh/Installation.html#alternative-installs
 + http://docs.brew.sh/FAQ.html#why-do-you-compile-everything
