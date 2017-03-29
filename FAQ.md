@@ -8,6 +8,8 @@ See also the following Homebrew documentation, but replace the Homebrew macOS de
 + http://docs.brew.sh/FAQ.html#why-do-you-compile-everything
 + http://docs.brew.sh/Bottles.html#cellar-cellar
 
+<br>
+
 ## Why does `curl` fail?
 
 **Problem**: `curl: (60) SSL certificate problem: unable to get local issuer certificate` or `curl: (77) error setting certificate verify locations`
