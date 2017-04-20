@@ -1,4 +1,8 @@
-##  Why install in `/home/linuxbrew/.linuxbrew`?
+## Error: glibc cannot be built with any available compilers
+
+Follow the instructions at [Symlink GCC](https://github.com/Linuxbrew/brew/wiki/Symlink-GCC) to symlink `/usr/bin/gcc` to `~/.linuxbrew/bin/gcc-4.x` or `~/.linuxbrew/bin/gcc-5`.
+
+## Why install in `/home/linuxbrew/.linuxbrew`?
 
 **Problem**: Formulae are built from source even though bottles are available
 
