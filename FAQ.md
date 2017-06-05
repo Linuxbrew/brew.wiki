@@ -25,9 +25,9 @@ Please refer to the following pages on Homebrew documentation. Replace the defau
 echo insecure >> ~/.curlrc
 git config --global http.sslVerify false
 ```
-Install or reinstall `openssl`:
+Install or reinstall `openssl` and `curl`:
 ```sh
-brew reinstall openssl
+brew reinstall openssl curl
 ```
 Undo the security changes and use a secure connection from now on again:
 ```sh
