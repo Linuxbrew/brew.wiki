@@ -5,6 +5,7 @@
 + [ ] Add to the [GitHub team](https://github.com/orgs/Linuxbrew/teams/core)
 + [ ] Add to the [Bintray organization](https://bintray.com/linuxbrew/organization/edit)
 + [ ] Add to [Google Analytics](https://analytics.google.com) if desired
++ [ ] Add name to *Who Are You?* in [README.md](https://github.com/Linuxbrew/brew/blob/master/README.md#who-are-you)
 
 # Install Linuxbrew
 
