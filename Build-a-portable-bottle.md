@@ -8,6 +8,12 @@ Install a recent version of `file` that supports `--print0`.
 HOMEBREW_BUILD_FROM_SOURCE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install file-formula
 ```
 
+Install build dependencies of `binutils`.
+
+```sh
+sudo yum install bison flex makeinfo
+```
+
 Build a portable bottle for `binutils`.
 
 ```sh
