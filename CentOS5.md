@@ -5,8 +5,8 @@
 docker run -it centos:5
 
 # Fix yum. CentOS 5 is end-of-life as of 2017-03-31
-curl -Lo /etc/yum.repos.d/CentOS-Base.repo https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/CentOS-Base.repo
-curl -Lo /etc/yum.repos.d/libselinux.repo https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/libselinux.repo
+urlgrabber https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/CentOS-Base.repo /etc/yum.repos.d/CentOS-Base.repo
+urlgrabber https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/libselinux.repo /etc/yum.repos.d/libselinux.repo
 
 # Install dependencies of Linuxbrew
 yum install -y curl gcc gcc44 gcc44-c++ make sudo which
