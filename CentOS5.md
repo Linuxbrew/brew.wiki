@@ -4,7 +4,7 @@
 # Run CentOS 5 using Docker
 docker run -it centos:5
 
-# Fix yum. CentOS 5 is end-of-life as of 2017-03-31.
+# Fix yum. CentOS 5 is end-of-life as of 2017-03-31
 curl -Lo /etc/yum.repos.d/CentOS-Base.repo https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/CentOS-Base.repo
 curl -Lo /etc/yum.repos.d/libselinux.repo https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/libselinux.repo
 
@@ -21,7 +21,7 @@ mkdir ~/.traveling-ruby
 curl http://d6r77u77i8pq3.cloudfront.net/releases/traveling-ruby-20150715-2.2.2-linux-x86_64.tar.gz | tar -xz -C ~/.traveling-ruby
 PATH=$HOME/.traveling-ruby/bin:$PATH
 
-# Install Linuxbrew/brew
+# Install Linuxbrew
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
 
