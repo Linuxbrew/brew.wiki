@@ -5,8 +5,7 @@
 docker run -it centos:5
 
 # Install dependencies of Linuxbrew
-yum groupinstall 'Development Tools'
-yum install curl gcc44 gcc44-c++
+yum install curl gcc gcc44 gcc44-c++ make sudo which
 
 # Create the Linuxbrew user
 useradd -m -s /bin/bash linuxbrew
@@ -27,20 +26,15 @@ PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
 mkdir -p ~/.linuxbrew/Library/Taps/homebrew/homebrew-core
 curl -L https://github.com/Linuxbrew/homebrew-core/tarball/master | tar -xz --strip 1 -C ~/.linuxbrew/Library/Taps/homebrew/homebrew-core
 
-# Tap Linuxbrew/dupes
-mkdir -p ~/.linuxbrew/Library/Taps/homebrew/homebrew-dupes
-curl -L https://github.com/Linuxbrew/homebrew-dupes/tarball/master | tar -xz --strip 1 -C ~/.linuxbrew/Library/Taps/homebrew/homebrew-dupes
-
 # Create symlinks for GCC 4.4
 ln -s /usr/bin/gcc44 ~/.linuxbrew/bin/gcc-4.4
 ln -s /usr/bin/g++44 ~/.linuxbrew/bin/g++-4.4
 
-# Download cacert.pm for openssl and curl to work around the error:
-# curl: (51) SSL: certificate subject name 'anja.haxx.se' does not match target host name 'curl.haxx.se'
-curl --insecure https://curl.haxx.se/ca/cacert-2017-01-18.pem -o ~/.cache/Homebrew/openssl--cacert-2017-01.pem
+# Install a recent version of file that supports --print0
+HOMEBREW_BUILD_FROM_SOURCE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install file-formula
 
 # Install dependencies of Linuxbrew
-brew install gcc file-formula git ruby
+brew install gcc git ruby
 brew test gcc
 
 # Remove Traveling Ruby
