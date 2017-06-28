@@ -4,8 +4,12 @@
 # Run CentOS 5 using Docker
 docker run -it centos:5
 
+# Fix yum. CentOS 5 is end-of-life as of 2017-03-31.
+curl -Lo /etc/yum.repos.d/CentOS-Base.repo https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/CentOS-Base.repo
+curl -Lo /etc/yum.repos.d/libselinux.repo https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/libselinux.repo
+
 # Install dependencies of Linuxbrew
-yum install curl gcc gcc44 gcc44-c++ make sudo which
+yum install -y curl gcc gcc44 gcc44-c++ make sudo which
 
 # Create the Linuxbrew user
 useradd -m -s /bin/bash linuxbrew
@@ -18,13 +22,8 @@ curl http://d6r77u77i8pq3.cloudfront.net/releases/traveling-ruby-20150715-2.2.2-
 PATH=$HOME/.traveling-ruby/bin:$PATH
 
 # Install Linuxbrew/brew
-ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
-# Ignore the error message Error: Git must be installed and in your PATH!
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
-
-# Tap Linuxbrew/core
-mkdir -p ~/.linuxbrew/Library/Taps/homebrew/homebrew-core
-curl -L https://github.com/Linuxbrew/homebrew-core/tarball/master | tar -xz --strip 1 -C ~/.linuxbrew/Library/Taps/homebrew/homebrew-core
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
 
 # Create symlinks for GCC 4.4
 ln -s /usr/bin/gcc44 ~/.linuxbrew/bin/gcc-4.4
@@ -44,7 +43,6 @@ rm -rf ~/.traveling-ruby
 brew update
 brew doctor
 ```
-
 
 ## Dealing with locale errors
 If GCC fails to install due to locale issues, retry after setting the following:
