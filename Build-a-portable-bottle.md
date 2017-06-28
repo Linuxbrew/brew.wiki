@@ -2,12 +2,17 @@ The bottles for `binutils`, `patchelf` and `zlib` are special. Because they are 
 
 Follow [these instructions to install CentOS 5 on Docker](https://github.com/Linuxbrew/brew/wiki/CentOS5) up until "Install dependencies of Linuxbrew". Stop before `brew install gcc git ruby`.
 
+Install a recent version of `file` that supports `--print0`.
+
+```sh
+HOMEBREW_BUILD_FROM_SOURCE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install file-formula
+```
+
 Build a portable bottle for `binutils`.
 
 ```sh
 export HOMEBREW_NO_AUTO_UPDATE=1
 brew install --build-bottle binutils
-brew install file-formula
 brew bottle --json binutils
 ````
 
