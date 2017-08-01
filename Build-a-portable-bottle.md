@@ -20,7 +20,27 @@ Build a portable bottle for `binutils`.
 export HOMEBREW_NO_AUTO_UPDATE=1
 brew install --build-bottle binutils
 brew bottle --json binutils
+brew test binutils
 ````
+
+Upload the bottle to Bintray using `curl`.
+
+```sh
+export BINTRAY_USER=linuxbrewtestbot BINTRAY_KEY=...
+version=$(brew list --versions binutils | sed 's/.* //')
+curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1" >curl.out
+```
+
+Add the `sha256` of the bottle to the `binutils` formula manually.
+
+```sh
+brew edit binutils
+git commit binutils.rb -m"binutils: update $version bottle for Linuxbrew.
+
+This portable bottle was built using glibc 2.5 on CentOS 5."
+```
+
+# Optional steps
 
 Add the `sha256` of the bottle to the `binutils` formula.
 
@@ -47,20 +67,4 @@ export BINTRAY_USER=linuxbrewtestbot
 export BINTRAY_KEY=...
 export CIRCLE_PR_NUMBER=...
 brew test-bot --ci-upload --keep-old
-```
-
-Or upload the bottle to Bintray using `curl`.
-
-```sh
-version=$(brew list --versions binutils | sed 's/.* //')
-curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1" >curl.out
-```
-
-Commit and push the formula to GitHub.
-
-```sh
-git commit --amend binutils.rb -m"binutils: update $version bottle for Linuxbrew.
-
-This portable bottle was built using glibc 2.5 on CentOS 5."
-git push
 ```
