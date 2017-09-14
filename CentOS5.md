@@ -1,9 +1,13 @@
+# Install Linuxbrew on CentOS 5 using Docker
+
+```sh
+docker build -t linuxbrew-centos5 https://raw.githubusercontent.com/Linuxbrew/docker/master/centos5/Dockerfile
+docker run -it --name=linuxbrew-centos5 linuxbrew-centos5
+```
+
 # Install Linuxbrew on CentOS 5
 
 ```sh
-# Run CentOS 5 using Docker
-docker run -it centos:5
-
 # Fix yum. CentOS 5 is end-of-life as of 2017-03-31
 urlgrabber https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/CentOS-Base.repo /etc/yum.repos.d/CentOS-Base.repo
 urlgrabber https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/libselinux.repo /etc/yum.repos.d/libselinux.repo
@@ -16,14 +20,9 @@ useradd -m -s /bin/bash linuxbrew
 echo 'linuxbrew ALL=(ALL) NOPASSWD:ALL' >>/etc/sudoers
 su -l linuxbrew
 
-# Install Traveling Ruby
-mkdir ~/.traveling-ruby
-curl http://d6r77u77i8pq3.cloudfront.net/releases/traveling-ruby-20150715-2.2.2-linux-x86_64.tar.gz | tar -xz -C ~/.traveling-ruby
-PATH=$HOME/.traveling-ruby/bin:$PATH
-
 # Install Linuxbrew
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
-ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
 
 # Create symlinks for GCC 4.4
 ln -s /usr/bin/gcc44 ~/.linuxbrew/bin/gcc-4.4
@@ -33,11 +32,8 @@ ln -s /usr/bin/g++44 ~/.linuxbrew/bin/g++-4.4
 HOMEBREW_BUILD_FROM_SOURCE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install file-formula
 
 # Install dependencies of Linuxbrew
-brew install gcc git ruby
+brew install gcc git
 brew test gcc
-
-# Remove Traveling Ruby
-rm -rf ~/.traveling-ruby
 
 # Update Linuxbrew
 brew update
