@@ -6,15 +6,15 @@ Formulae that are dependencies of `glibc`, namely `binutils` and `patchelf`, are
 
 # glibc version
 
-| Distribution   | glibc
-|----------------|------
-| centos:5       | 2.5
-| centos:6       | 2.12
-| centos:7       | 2.17
-| debian:6       | 2.11.3
-| debian:7       | 2.13
-| debian:8       | 2.19
-| ubuntu:lucid   | 2.11.1
-| ubuntu:precise | 2.15
-| ubuntu:trusty  | 2.19
-| ubuntu:xenial  | 2.23
+| Distribution   | glibc  | GCC
+|----------------|--------|----
+| centos:5       | 2.5    | 4.1.2 and 4.4.7
+| centos:6       | 2.12   | 4.4.7
+| centos:7       | 2.17   | 4.8.5
+| debian:6       | 2.11.3 | 4.4.3
+| debian:7       | 2.13   | 4.7.2
+| debian:8       | 2.19   | 4.9.2
+| ubuntu:lucid   | 2.11.1 | 4.4.3
+| ubuntu:precise | 2.15   | 4.6.3
+| ubuntu:trusty  | 2.19   | 4.8.4
+| ubuntu:xenial  | 2.23   | 5.4.0
