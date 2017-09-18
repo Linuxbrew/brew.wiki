@@ -7,12 +7,11 @@ docker run -it --name=linuxbrew-centos6 linuxbrew-centos6
 
 # Install Linuxbrew on CentOS 6 with sudo
 
-```sh
-sudo yum install -y curl make which
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
-```
+Follow the [Linuxbrew installation instructions](http://linuxbrew.sh/#install-linuxbrew).
 
 # Install Linuxbrew on CentOS 6 without sudo
+
+Building glibc 2.23 requires GCC 4.7 or later, and CentOS 6 provides GCC 4.4, so build GCC from source before building glibc.
 
 ```sh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
