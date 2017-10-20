@@ -21,3 +21,12 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install glibc
 HOMEBREW_NO_AUTO_UPDATE=1 brew remove gcc
 HOMEBREW_NO_AUTO_UPDATE=1 brew install gcc
 ```
+
+## Generate locale
+
+After above installation, there are only two default locales: `C` and `POSIX`.
+Use the following command to generate more locales:
+
+```
+localedef -v -c -i en_US -f UTF-8 en_US.UTF-8
+```
