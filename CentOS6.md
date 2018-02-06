@@ -22,6 +22,20 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew remove gcc
 HOMEBREW_NO_AUTO_UPDATE=1 brew install gcc
 ```
 
+## Issues with old ruby or git
+
+If you are getting syntax errors. Install the portable-ruby first.
+
+```sh
+brew vendor-install ruby
+```
+
+You might also see git errors complaining about ```error: unknown option `list'```. In which case you'll need to cd to the brew directory and run the following command (this is a workaround. hopefully  can fix this).
+
+```sh
+sed -i s/--list/-l/ ./Library/Homebrew/cmd/update.sh
+```
+
 ## Generate locale
 
 After above installation, there are only two default locales: `C` and `POSIX`.
