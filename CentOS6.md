@@ -33,7 +33,7 @@ brew vendor-install ruby
 You might also see git errors complaining about ```error: unknown option `list'```. In which case you'll need to run the following command (this is a workaround. hopefully someone will fix this).
 
 ```sh
-sed -i s/--list/-l/ $(brew --repository)/Library/Homebrew/cmd/update.sh
+sed -i s/--list/-l/ "$(brew --repository)/Library/Homebrew/cmd/update.sh"
 ```
 
 ## Generate locale
