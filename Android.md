@@ -8,6 +8,7 @@ For background, see https://github.com/Linuxbrew/brew/issues/598 and https://git
 ```
 export HOMEBREW_TEMP=/data/data/com.termux/files/usr/tmp
 export HOMEBREW_NO_AUTO_UPDATE=1
+export HOMEBREW_NO_ENV_FILTERING=1
 ln -s /data/data/com.termux/files/usr/bin/* ~/.linuxbrew/bin/
 ln -s /data/data/com.termux/files/usr/bin/applets/* ~/.linuxbrew/bin/
 ln -s /data/data/com.termux/files/usr/lib/* ~/.linuxbrew/lib/
