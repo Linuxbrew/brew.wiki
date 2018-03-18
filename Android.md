@@ -11,12 +11,12 @@ Install [Termux](https://play.google.com/store/apps/details?id=com.termux). Open
 
 Install homebrew prerequisites:
 ```
-pkg install openssh git
+pkg install git
 ```
 
 Get a copy of linuxbrew:
 ```
-git clone git@github.com:Linuxbrew/brew.git ~/prefix/brew
+git clone https://github.com/Linuxbrew/brew.git
 cd ~/prefix/brew
 ```
 
@@ -53,15 +53,16 @@ EOF
 
 Get your termux IP, termux user name (something like `u0_a80`), start the ssh server, and watch the server's logs:
 ```
+pkg install openssh
 ip -4 addr show wlan0
 id -un
 sshd
 logcat -s syslog
 ```
 
-You can now ssh from your local machine to Android. If you're using the Android Emulator, you will need to run `<SDK>/platform-tools/adb forward tcp:8022 tcp:8022` first, and use "localhost" as the IP.
+You can now ssh from your local machine to Android. The -A option forwards your ssh-agent identity to Android, which is very handy when authenticating with GitHub. (If you're using the Android Emulator, you will need to run `<SDK>/platform-tools/adb forward tcp:8022 tcp:8022` first, and use "localhost" as the IP.)
 ```
-ssh -p 8022 u0_a80@<IP>
+ssh -Ap 8022 u0_a80@<IP>
 ```
 
 Project History
