@@ -11,13 +11,19 @@ Install [Termux](https://play.google.com/store/apps/details?id=com.termux). Open
 
 Install homebrew prerequisites:
 ```
-pkg install git ruby curl clang
+pkg install git ruby curl clang proot
 ```
 
 Get a copy of linuxbrew:
 ```
 git clone https://github.com/Linuxbrew/brew.git
 cd ~/prefix/brew
+```
+
+Let's check out `brew doctor`:
+```
+brew doctor
+<TODO>
 ```
 
 Environment
@@ -28,12 +34,21 @@ These commands are needed to work around various issues and incompatibilities. Y
 export HOMEBREW_TEMP=/data/data/com.termux/files/usr/tmp
 export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_ENV_FILTERING=1
-export PATH="/data/data/com.termux/files/home/prefix/brew/binbak:$PATH"
+export HOMEBREW_VERBOSE=1
+export HOMEBREW_DEBUG=1
+export PATH="/data/data/com.termux/files/home/prefix/brew/bin:$PATH"
 
 ln -s $PREFIX/bin/applets/* $PREFIX/bin  # This gives six warnings. No worries!
-git mv bin binbak
-ln -s $PREFIX/bin $PREFIX/lib $PREFIX/include .
+ln -s $PREFIX/lib $PREFIX/include .
+
+# unfortunately you'll need to remember to re-do this whenever you install system packages
+ln -s $PREFIX/bin/* ./bin/
 ```
+
+Use homebrew!
+```
+termux-chroot brew install hello
+``` 
 
 Termux Tips
 ===========
