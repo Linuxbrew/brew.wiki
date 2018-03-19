@@ -16,33 +16,11 @@ pkg install git ruby curl clang proot
 
 Get a copy of linuxbrew:
 ```
-git clone https://github.com/Linuxbrew/brew.git
+git clone https://github.com/Linuxbrew/brew.git ~/prefix/brew
 cd ~/prefix/brew
 alias brew="termux-chroot $PWD/bin/brew"
 ```
 
-Let's check out the diagnostic tool: (you can ignore these warnings)
-```
-$ brew doctor
-Please note that these warnings are just used to help the Homebrew maintainers
-with debugging if you file an issue. If everything you use Homebrew for is
-working fine: please don't worry or file an issue; just ignore this. Thanks!
-
-Warning: Setting LD_* vars can break dynamic linking.
-Set variables:
-  LD_LIBRARY_PATH: /data/data/com.termux/files/usr/lib
-  LD_PRELOAD: /data/data/com.termux/files/usr/lib/libtermux-exec.so
-
-Warning: "config" scripts exist outside your system or Homebrew directories.
-`./configure` scripts often look for *-config scripts to determine if
-software packages are installed, and what additional flags to use when
-compiling and linking.
-
-Having additional scripts in your path can confuse software installed via
-Homebrew if the config script overrides a system or Homebrew provided
-script of the same name. We found the following "config" scripts:
-  /data/data/com.termux/files/usr/bin/apt-config
-```
 
 Environment
 -----------
@@ -53,23 +31,46 @@ export HOMEBREW_TEMP=/data/data/com.termux/files/usr/tmp
 export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_ENV_FILTERING=1
 export HOMEBREW_VERBOSE=1
-export HOMEBREW_DEBUG=1
 export PATH="/data/data/com.termux/files/home/prefix/brew/bin:$PATH"
 
-ln -s $PREFIX/bin/applets/* $PREFIX/bin  # This gives six warnings. No worries!
+ln -s $PREFIX/bin/applets/* $PREFIX/bin  # This gives four "file exists" warnings. No worries!
 ln -s $PREFIX/lib $PREFIX/include .
 
-# unfortunately you'll need to remember to re-do this whenever you install system packages
+# Unfortunately you'll need to remember to re-do this whenever you install system packages.
 ln -s $PREFIX/bin/* ./bin/
 ```
 
 Use homebrew!
+-------------
+
+Let's check out the diagnostic tool: (you'll have to ignore these warnings)
+```
+$ brew doctor                                                                                                                                                                             Please note that these warnings are just used to help the Homebrew maintainers
+with debugging if you file an issue. If everything you use Homebrew for is                                                                                                                working fine: please don't worry or file an issue; just ignore this. Thanks!
+                                                                                                                                                                                          Warning: Setting LD_* vars can break dynamic linking.
+Set variables:                                                                                                                                                                              LD_LIBRARY_PATH: /data/data/com.termux/files/usr/lib
+  LD_PRELOAD: /data/data/com.termux/files/usr/lib/libtermux-exec.so                                                                                                                       
+```
+
+
 ```
 brew install hello  # currently, segfaults bizarrely during configure
 ``` 
 
 Termux Tips
 ===========
+Chromebooks
+-----------
+To set up Android from a chromebook, use this guide: https://support.google.com/chromebook/answer/7021273?hl=en
+
+Linux
+-----
+To run Android on top of Linux (or Windows or OSX, presumably), install [Android Studio](https://developer.android.com/studio/index.html). The android virtual machines are called "AVD". Select tools -> AVD manager, and create an AVD with google play support. Press play, and you're off to the races.
+
+Copy-Paste
+----------
+You'll find ctrl-v doesn't work. Long-click the screen to copy or paste.
+
 Ctrl-c
 ------
 If you're having trouble sending special keys, there's a hidden utility in termux to help. Swipe from the left to reveal a menu, then long-press "keyboard" to expose a tray of special keys. You can now touch "CTRL" then "c" to send ctrl-c.
@@ -88,7 +89,7 @@ EOF
 Get your termux IP, termux user name (something like `u0_a80`), start the ssh server, and watch the server's logs:
 ```
 pkg install openssh
-ip -4 addr show wlan0
+ip -4 addr show scope global
 id -un
 sshd
 logcat -s syslog
