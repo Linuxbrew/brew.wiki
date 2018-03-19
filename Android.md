@@ -77,6 +77,8 @@ Chromebooks
 -----------
 To set up Android from a chromebook, use this guide: https://support.google.com/chromebook/answer/7021273?hl=en
 
+If you want to connect via ssh, install [Secure Shell](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo?hl=en) and [SSH Agent](https://chrome.google.com/webstore/detail/ssh-agent-for-google-chro/eechpbnaifiimgajnomdipfaamobdfha).
+
 Linux
 -----
 To run Android on top of Linux (or Windows or OSX, presumably), install [Android Studio](https://developer.android.com/studio/index.html). The android virtual machines are called "AVD". Select tools -> AVD manager, and create an AVD with google play support. Press play, and you're off to the races.
