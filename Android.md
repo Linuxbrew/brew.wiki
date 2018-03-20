@@ -11,7 +11,8 @@ Install [Termux](https://play.google.com/store/apps/details?id=com.termux). Open
 
 Install homebrew prerequisites:
 ```
-pkg install git ruby curl clang proot
+pkg update
+pkg install git ruby curl clang proot make
 ```
 
 Get a copy of linuxbrew:
