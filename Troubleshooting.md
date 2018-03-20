@@ -40,7 +40,7 @@ and paste it into a [Gist](https://gist.github.com), and provide a link to this 
 sudo chown -R $(whoami) /usr/local
 ```
 But really you should know what you’re doing.
-* Read through the [[Common Issues]] page
+* Read through the [Common Issues](https://docs.brew.sh/Common-Issues) page
 
 
  \* <sub> `brew --config` will list these versions. If you have Xcode installed, check the App Store for upgrades and in Preferences for CLT upgrades. If you only have the CLT installed, then check [Apple Connect][].</sub>
