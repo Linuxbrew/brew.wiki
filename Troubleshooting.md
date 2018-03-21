@@ -7,9 +7,9 @@ Linuxbrew is a fork of Homebrew. If you believe your issue is specific to Linux,
 
 Please [install the dependencies of Linuxbrew][deps] using your distribution's native package manager.
 
-[linuxbrew-issues]: https://github.com/homebrew/linuxbrew/issues
-[homebrew-issues]: https://github.com/homebrew/homebrew/issues
-[deps]: https://github.com/Homebrew/linuxbrew#dependencies
+[linuxbrew-issues]: https://github.com/Linuxbrew/brew/issues
+[homebrew-issues]: https://github.com/Homebrew/brew/issues
+[deps]: https://github.com/Linuxbrew/brew#dependencies
 
 Troubleshooting Homebrew
 =========================
