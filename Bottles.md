@@ -19,3 +19,4 @@ Formulae that are dependencies of `glibc`, namely `binutils` and `patchelf`, are
 | ubuntu:precise | 2.15   | 4.6.3
 | ubuntu:trusty  | 2.19   | 4.8.4
 | ubuntu:xenial  | 2.23   | 5.4.0
+| ubuntu:bionic  | 2.26   | 7.3.0
