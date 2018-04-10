@@ -27,7 +27,7 @@ git config --global http.sslVerify false
 ```
 Install or reinstall `openssl` and `curl`:
 ```sh
-brew reinstall openssl curl
+HOMEBREW_CURLRC=1 brew reinstall openssl curl
 ```
 Undo the security changes and use a secure connection from now on again:
 ```sh
