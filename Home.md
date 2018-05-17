@@ -3,8 +3,6 @@
 ## Getting Started
 * [Installation](Installation)
 * [Bootstrap with wget](Bootstrap-with-wget)
-* [Standalone Installation (deprecated)](Standalone-Installation)
-* [Symlink GCC](Symlink-GCC)
 
 ## Additional materials
 * [Frequently Asked Questions](FAQ)
@@ -28,3 +26,7 @@
 * [Build a portable bottle](Build-a-portable-bottle)
 * [Continuous Integration](Continuous-Integration)
 * [Docker](Docker)
+
+## Outdated information
+* [Standalone Installation](Standalone-Installation)
+* [Symlink GCC](Symlink-GCC)
