@@ -1,7 +1,7 @@
 # Linuxbrew wiki
 
 ## Getting Started
-* [Installation](../Installation)
+* [Installation](Installation)
 * [Bootstrap with wget](../Bootstrap-with-wget)
 * [Standalone Installation (deprecated)](../Standalone-Installation)
 * [Symlink GCC](../Symlink-GCC)
