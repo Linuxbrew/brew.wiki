@@ -20,16 +20,16 @@ Please refer to the following pages on Homebrew documentation. Replace the defau
 
 **Problem**: `curl: (60) SSL certificate problem: unable to get local issuer certificate` or `curl: (77) error setting certificate verify locations`
 
-**Solution**: This error message indicates that `curl` is not able to establish a secure connection using `openssl`. A reinstall of `openssl` should fix the problem. To temporary make use of an insecure connection for both `curl` and `git` to download any nessesary files, run:
+**Solution**: This error message indicates that `curl` is not able to establish a secure connection using `openssl`. A reinstall of `openssl` should fix the problem. To temporarily make use of an insecure connection for both `curl` and `git` to download any necessary files, run:
 ```sh
 echo insecure >> ~/.curlrc
 git config --global http.sslVerify false
 ```
-Install or reinstall `openssl` and `curl`:
+Then, install or reinstall `openssl` and `curl`:
 ```sh
 HOMEBREW_CURLRC=1 brew reinstall openssl curl
 ```
-Undo the security changes and use a secure connection from now on again:
+Finally, undo the security changes to make `curl` and `git` use secure connections again:
 ```sh
 sed -i '/^insecure$/d' ~/.curlrc
 git config --global http.sslVerify true
