@@ -1,3 +1,5 @@
+These instructions are legacy. Github and bintray require the tls 1.2 protocol for connections, and centos 5 has only version 1.1, so installing Homebrew on centos 5 is not working out of the box anymore. These instructions are here only for historical reasons.
+
 # Install Linuxbrew on CentOS 5 using Docker
 
 ```sh
