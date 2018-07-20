@@ -1,6 +1,6 @@
-The bottles for `binutils`, `patchelf` and `zlib` are special. Because they are installed before `glibc`, they must be able to run on host systems using an older version of `glibc`. Linuxbrew supports host systems with `glibc` 2.5 and newer. We use CentOS 5 with `glibc` 2.5 to build portable bottles.
+The bottles for `binutils`, `patchelf` and `zlib` are special. Because they are installed before `glibc`, they must be able to run on host systems using an older version of `glibc`. Linuxbrew supports host systems with `glibc` 2.12 and newer. We use CentOS 6 with `glibc` 2.12 to build portable bottles.
 
-Follow [these instructions to install CentOS 5 on Docker](https://github.com/Linuxbrew/brew/wiki/CentOS5) up until "Install dependencies of Linuxbrew". Stop before `brew install gcc git ruby`.
+Follow [these instructions to install CentOS 6 on Docker](https://github.com/Linuxbrew/brew/wiki/CentOS6) up until "Install dependencies of Linuxbrew". Stop before `brew install gcc git ruby`.
 
 Install a recent version of `file` that supports `--print0`.
 
