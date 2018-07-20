@@ -9,7 +9,7 @@ docker run -it --name=linuxbrew-centos6 linuxbrew-centos6
 Install build dependencies of `binutils`.
 
 ```sh
-sudo yum install -y bison flex makeinfo
+sudo yum install -y bison flex makeinfo gcc
 ```
 
 Build a portable bottle for `binutils`.
