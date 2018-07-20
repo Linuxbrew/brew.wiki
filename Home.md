@@ -12,7 +12,6 @@
 ## 'How to Linuxbrew' for everyone
 * [Android](Android)
 * [Alpine](Alpine-Linux)
-* [CentOS 5](CentOS5)
 * [CentOS 6](CentOS6)
 * [Chromebook Install Instructions](Chromebook-Install-Instructions)
 * [Tiny Core Linux](Tiny-Core-Linux)
@@ -30,3 +29,4 @@
 ## Outdated information
 * [Standalone Installation](Standalone-Installation)
 * [Symlink GCC](Symlink-GCC)
+* [CentOS 5](CentOS5)
