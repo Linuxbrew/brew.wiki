@@ -6,10 +6,22 @@ docker build -t linuxbrew-centos6 https://raw.githubusercontent.com/Linuxbrew/do
 docker run -it --name=linuxbrew-centos6 linuxbrew-centos6
 ```
 
-Install build dependencies of `binutils`.
-
 ```sh
+# Install build dependencies of `binutils`.
 sudo yum install -y bison flex texinfo gcc gcc-c++
+
+# Create the Linuxbrew user
+useradd -m -s /bin/bash linuxbrew
+echo 'linuxbrew ALL=(ALL) NOPASSWD:ALL' >>/etc/sudoers
+su -l linuxbrew
+
+# Install Linuxbrew
+PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
+
+# Create symlinks for GCC 4.4
+ln -s /usr/bin/gcc /usr/bin/gcc-4.4
+ln -s /usr/bin/g++ /usr/bin/g++-4.4
 ```
 
 Build a portable bottle for `binutils`.
