@@ -8,7 +8,7 @@ docker run -it --name=linuxbrew-centos6 centos:6
 
 ```sh
 # Install build dependencies of `binutils`.
-sudo yum install -y bison flex texinfo gcc gcc-c++
+yum install -y bison flex texinfo gcc gcc-c++ make curl sudo which
 
 # Create the Linuxbrew user
 useradd -m -s /bin/bash linuxbrew
