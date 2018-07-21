@@ -20,8 +20,8 @@ PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
 
 # Create symlinks for GCC 4.4
-ln -s /usr/bin/gcc /usr/bin/gcc-4.4
-ln -s /usr/bin/g++ /usr/bin/g++-4.4
+sudo ln -s /usr/bin/gcc /usr/bin/gcc-4.4
+sudo ln -s /usr/bin/g++ /usr/bin/g++-4.4
 ```
 
 Build a portable bottle for `binutils`.
