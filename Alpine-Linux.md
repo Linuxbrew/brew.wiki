@@ -8,7 +8,7 @@ docker run -it alpine /bin/sh
 ### Install dependencies
 ```sh
 apk update
-apk add bash curl file git libc6-compat ncurses ruby ruby-irb ruby-json sudo
+apk add bash curl file git libc6-compat ncurses ruby ruby-irb ruby-json ruby-dbm sudo
 ln -s /lib /lib64
 ```
 
