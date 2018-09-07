@@ -8,7 +8,7 @@ docker run -it alpine /bin/sh
 ### Install dependencies
 ```sh
 apk update
-apk add bash build-base curl file git libc6-compat ncurses ruby ruby-irb ruby-json ruby-dbm sudo
+apk add bash build-base curl file git libc6-compat ncurses sudo
 ln -s /lib /lib64
 ```
 
@@ -21,7 +21,7 @@ su -l linuxbrew
 
 ### Install Linuxbrew/brew
 ```sh
-ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
 ```
 
