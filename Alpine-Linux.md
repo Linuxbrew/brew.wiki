@@ -8,8 +8,7 @@ docker run -it alpine /bin/sh
 ### Install dependencies
 ```sh
 apk update
-apk add bash build-base curl file git libc6-compat ncurses sudo
-ln -s /lib /lib64
+apk add bash build-base curl file git gzip libc6-compat ncurses ruby ruby-dbm ruby-etc ruby-irb ruby-json sudo
 ```
 
 ### Create a user
