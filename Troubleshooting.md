@@ -1,71 +1,32 @@
-Troubleshooting Linuxbrew
-=========================
+# Troubleshooting
 
-If you can reproduce your issue by compiling the software package outside of Homebrew/Linuxbrew, please report your issue to that project's maintainers.
+**Run `brew update` twice and `brew doctor` *before* creating an issue!**
 
-Linuxbrew is a fork of Homebrew. If you believe your issue is specific to Linux, please [report your issue to Linuxbrew][linuxbrew-issues]. If you believe your issue is specific to Homebrew but not specific to Linux, please [report your issue to Homebrew][homebrew-issues].
+This document will help you check for common issues and make sure your issue has not already been reported.
 
-Please [install the dependencies of Linuxbrew][deps] using your distribution's native package manager.
+## Check for common issues
 
-[linuxbrew-issues]: https://github.com/Linuxbrew/brew/issues
-[homebrew-issues]: https://github.com/Homebrew/brew/issues
-[deps]: https://github.com/Linuxbrew/brew#dependencies
+Follow these steps to fix common problems:
 
-Troubleshooting Homebrew
-=========================
+* Run `brew update` twice.
+* Run `brew doctor` and fix all the warnings (**unbrewed headers and shared libraries in `/usr/local` are likely to cause problems**).
+* Read through the [Common Issues](Common-Issues.md).
 
-<big><big>
-PLEASE,<br>
-PLEASE,<br>
-PLEASE run `brew update` and `brew doctor` *BEFORE CREATING AN ISSUE*!</big></big>
+## Check to see if the issue has been reported
 
-<big><big>If you create an issue, please copy the output of running
+* Search the [issue tracker](https://github.com/Linuxbrew/homebrew-core/issues) to see if someone else has already reported the same issue.
+* Make sure you search issues on the correct repository. If a formula that has failed to build is part of a non-homebrew-core tap check those issue trackers instead.
 
- * `brew --config`
- * `brew doctor`
- * `brew install -v <formula name> 2>&1`
+## Create an issue
 
-and paste it into a [Gist](https://gist.github.com), and provide a link to this gist in your issue.</big></big>
+If your problem hasn't been solved or reported, then create an issue.
 
-<big><big>Thank you!</big></big>
+If your issue is a problem with a single formula, please [report your issue to Linuxbrew/homebrew-core](https://github.com/Linuxbrew/homebrew-core/issues). Linuxbrew is a fork of Homebrew. If you believe your issue is specific to Linux, please [report your issue to Linuxbrew/brew](https://github.com/Linuxbrew/brew/issues). If you believe your issue is specific to Homebrew, but not specific to Linux, please [report your issue to Homebrew/brew](https://github.com/Homebrew/brew/issues). If in doubt, please report the issue to Linuxbrew.
 
-## 1) Check for Common Issues
-* Run `brew update` — then try again.
-* Run `brew doctor` — the doctor diagnoses common issues.
-* Try using the old environment, e.g. run `brew install --env=std graphviz`.
-* If you’re installing something Java-related, maybe you need the [Java Developer Update][Apple Connect]?
-* Check that *Command Line Tools for Xcode* (CLT) and/or *Xcode* are up to date.
-* If things fail with permissions errors you should check the permissions in `/usr/local`. If you’re unsure what to do, you can:
-```bash
-sudo chown -R $(whoami) /usr/local
-```
-But really you should know what you’re doing.
-* Read through the [Common Issues](https://docs.brew.sh/Common-Issues) page
-
-
- \* <sub> `brew --config` will list these versions. If you have Xcode installed, check the App Store for upgrades and in Preferences for CLT upgrades. If you only have the CLT installed, then check [Apple Connect][].</sub>
-
-### Listen to Dr. Brew
-
-* __Update your Xcode and Command Line Tools for Xcode!__ Make sure that Xcode is up-to-date in the App Store. Check the CLT package is up-to-date (either via Xcode, Preferences or at [Apple Connect][]).
-* If `brew doctor` warns about unbrewed dylibs, **these seriously cause build trouble**. Yes, we know it’s hard to know what to do with this warning. But it’s hard to advise!
-* If `brew doctor` tells you to reinstall Xcode. If you have Xcode 4.3 or later, and `clang --version` returns an outdated version, but `xcrun clang --version` returns a newer. Then you'll need to reinstall Command Line Tools. Uninstall using **[remove_CLI_tools.sh](http://www.cocoanetics.com/2012/07/you-dont-need-the-xcode-command-line-tools/)** script, reopen Xcode and you should be able to install Command Line Tools again. Finally, `clang --version` should show the correct version.
-
-## 2) File a Ticket for the Bug
-
-We’ll fix the bug if you ticket it. In the following instructions replace *\<formula name>* with the name of the formula that failed to build.
-
-1. [Create a new ticket](https://github.com/Linuxbrew/brew/issues/new). If the formula comes from another tap, like [josegonzalez/php](https://github.com/josegonzalez/homebrew-php/) or [homebrew/dupes](https://github.com/Homebrew/homebrew-dupes/), please create a ticket there;
-2. Title it “\<formula name> failed to build on 10.x”, where 10.x is your version of OS X;
-3. Upload relevant debugging information by either:
-  * Manually creating a new [Gist](https://gist.github.com), that contains the following:
-     1. The output from `HOMEBREW_MAKE_JOBS=1 brew install -v <formula name> 2>&1`,
-     2. The contents of the largest numbered log in `~/.cache/Homebrew/Logs/<formula name>`, e.g. `03.make`,
-     3. The output from `brew doctor`, and
-     4. The output from `brew --config`.
-  * Alternatively, use `brew gist-logs --config --doctor <formula name>`.
-4. Link to the gist in your ticket. Be sure to post the `https:` link from the browser bar and not the `git:` link.
-
-Thank you!
-
-[Apple Connect]:http://connect.apple.com
+1. Upload debugging information to a [Gist](https://gist.github.com):
+  - If you had a formula-related problem: run `brew gist-logs <formula>` (where `<formula>` is the name of the formula).
+  - If you encountered a non-formula problem: upload the output of `brew config` and `brew doctor` to a new [Gist](https://gist.github.com).
+2. [Create a new issue](https://github.com/Linuxbrew/homebrew-core/issues/new/choose).
+  - Give your issue a descriptive title which includes the formula name (if applicable). For example, if a formula fails to build, title your issue `\<formula>: error: ...`, where `\<formula>` is the name of the formula that failed to build, and `error: ...` is the error message you saw, for example `gzip: error: /usr/include/zlib.h: No such file or directory`
+  - Include the URL output by `brew gist-logs <formula>` (if applicable).
+  - Include links to any additional Gists you may have created (such as for the output of `brew config` and `brew doctor`).
