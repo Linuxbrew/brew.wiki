@@ -27,6 +27,6 @@ If your issue is a problem with a single formula, please [report your issue to L
   - If you had a formula-related problem: run `brew gist-logs <formula>` (where `<formula>` is the name of the formula).
   - If you encountered a non-formula problem: upload the output of `brew config` and `brew doctor` to a new [Gist](https://gist.github.com).
 2. [Create a new issue](https://github.com/Linuxbrew/homebrew-core/issues/new/choose).
-  - Give your issue a descriptive title which includes the formula name (if applicable). For example, if a formula fails to build, title your issue `\<formula>: error: ...`, where `\<formula>` is the name of the formula that failed to build, and `error: ...` is the error message you saw, for example `gzip: error: /usr/include/zlib.h: No such file or directory`
+  - Give your issue a descriptive title which includes the formula name (if applicable). For example, if a formula fails to build, title your issue `formula: error: ...`, where `formula` is the name of the formula that failed to build, and `error: ...` is the error message you saw, for example `gzip: error: /usr/include/zlib.h: No such file or directory`
   - Include the URL output by `brew gist-logs <formula>` (if applicable).
   - Include links to any additional Gists you may have created (such as for the output of `brew config` and `brew doctor`).
