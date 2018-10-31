@@ -2,7 +2,7 @@ The bottles for `binutils`, `patchelf` and `zlib` are special. Because they are 
 
 First, create a new clean docker image and run it:
 ```
-docker pull centos/centos6
+docker pull centos:6
 docker run -it --name=linuxbrew-centos6 centos:6
 ```
 
