@@ -46,9 +46,7 @@ Add the `sha256` of the bottle to the `binutils` formula manually.
 
 ```sh
 brew edit binutils
-git commit binutils.rb -m"binutils: update $version bottle for Linuxbrew.
-
-This portable bottle was built using glibc 2.5 on CentOS 5."
+git commit binutils.rb -m"binutils: update $version bottle for Linuxbrew."
 ```
 
 # Optional steps
