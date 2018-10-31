@@ -38,7 +38,8 @@ Upload the bottle to Bintray using `curl`.
 ```sh
 export BINTRAY_USER=linuxbrewtestbot BINTRAY_KEY=...
 version=$(brew list --versions binutils | sed 's/.* //')
-curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1" >curl.out
+mv binutils--$version.x86_64_linux.bottle.tar.gz binutils-$version.x86_64_linux.bottle.tar.gz
+/usr/bin/curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1" >curl.out
 ```
 
 Add the `sha256` of the bottle to the `binutils` formula manually.
