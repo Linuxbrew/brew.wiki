@@ -36,15 +36,15 @@ brew test binutils
 Upload the bottle to Bintray using `curl`.
 
 ```sh
-export BINTRAY_USER=linuxbrewtestbot BINTRAY_KEY=...
+export HOMEBREW_BINTRAY_USER=linuxbrewtestbot HOMEBREW_BINTRAY_KEY=...
 version=$(brew list --versions binutils | sed 's/.* //')
-mv binutils--$version.x86_64_linux.bottle.tar.gz binutils-$version.x86_64_linux.bottle.tar.gz
-/usr/bin/curl -u$BINTRAY_USER:$BINTRAY_KEY -T binutils-$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1" >curl.out
+/usr/bin/curl -u$HOMEBREW_BINTRAY_USER:$HOMEBREW_BINTRAY_KEY -T binutils--$version.x86_64_linux.bottle.tar.gz "https://api.bintray.com/content/linuxbrew/bottles/binutils/$version/binutils-$version.x86_64_linux.bottle.tar.gz?publish=1" >curl.out
 ```
 
 Add the `sha256` of the bottle to the `binutils` formula manually.
 
 ```sh
+sha256sum binutils--$version.x86_64_linux.bottle.tar.gz
 brew edit binutils
 git commit binutils.rb -m"binutils: update $version bottle for Linuxbrew."
 ```
