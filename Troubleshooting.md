@@ -10,7 +10,7 @@ Follow these steps to fix common problems:
 
 * Run `brew update` twice.
 * Run `brew doctor` and fix all the warnings (**unbrewed headers and shared libraries in `/usr/local` are likely to cause problems**).
-* Read through the [Common Issues](Common-Issues.md).
+* Read through the [Common Issues](https://github.com/Linuxbrew/brew/blob/master/docs/Common-Issues.md).
 
 ## Check to see if the issue has been reported
 
