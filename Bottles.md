@@ -15,6 +15,8 @@ Formulae that are dependencies of `glibc`, namely `binutils` and `patchelf`, are
 | debian:7       | 2.13   | 4.7.2
 | debian:8       | 2.19   | 4.9.2
 | debian:9       | 2.24   | 6.3.0
+| fedora:24      | 2.23   | 6.3.1
+| fedora:25      | 2.24   | 6.4.1
 | fedora:26      | 2.25   | 7.2.1
 | fedora:27      | 2.26   | 7.3.1
 | ubuntu:lucid   | 2.11.1 | 4.4.3
