@@ -19,6 +19,8 @@ Formulae that are dependencies of `glibc`, namely `binutils` and `patchelf`, are
 | fedora:25      | 2.24   | 6.4.1
 | fedora:26      | 2.25   | 7.2.1
 | fedora:27      | 2.26   | 7.3.1
+| fedora:28      | 2.27   | 8.2.1
+| fedora:29      | 2.28   | 8.2.1
 | ubuntu:10      | 2.11.1 | 4.4.3
 | ubuntu:12      | 2.15   | 4.6.3
 | ubuntu:14      | 2.19   | 4.8.4
