@@ -24,3 +24,7 @@ Formulae that are dependencies of `glibc`, namely `binutils` and `patchelf`, are
 | ubuntu:trusty  | 2.19   | 4.8.4
 | ubuntu:xenial  | 2.23   | 5.4.0
 | ubuntu:bionic  | 2.26   | 7.3.0
+
+Linux Mint 17 is based on Ubuntu 14.04 LTS (Trusty Tahr).
+Linux Mint 18 is based on Ubuntu 16.04 LTS (Xenial Xerus).
+Linux Mint 19 is based on Ubuntu 18.04 LTS (Bioinic Beaver).
