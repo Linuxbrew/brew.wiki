@@ -11,18 +11,19 @@ docker run -it --name=linuxbrew-centos5 linuxbrew-centos5
 
 ```sh
 # Fix yum. CentOS 5 is end-of-life as of 2017-03-31
-urlgrabber https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/CentOS-Base.repo /etc/yum.repos.d/CentOS-Base.repo
-urlgrabber https://gist.github.com/sjackman/132b65c33b62a89c45671e9c605025bc/raw/libselinux.repo /etc/yum.repos.d/libselinux.repo
+sed -i \
+'/^mirrorlist=/d; s|^#\(baseurl=http://\).*/\([^/]*\)/\$basearch/$|\1vault.centos.org/5.11/\2/$basearch|' \
+/etc/yum.repos.d/{CentOS-Base.repo,libselinux.repo}
 
 # Install dependencies of Linuxbrew
-yum install -y curl gcc gcc44 gcc44-c++ make sudo which
+yum install -y curl gcc gcc44 gcc44-c++ make sudo which && yum clean all
 
 # Create the Linuxbrew user
 useradd -m -s /bin/bash linuxbrew
 echo 'linuxbrew ALL=(ALL) NOPASSWD:ALL' >>/etc/sudoers
 su -l linuxbrew
 
-# Install Linuxbrew
+# Install Linuxbrew // this step currently fails (Jan 2, 2019)
 PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
 
