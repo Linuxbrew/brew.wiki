@@ -51,7 +51,7 @@ LANG=en_US.UTF-8
 LANGUAGE=en_US.UTF-8
 ```
 
-## 
+# Dockerfile example
 Here is a Docker file that bootstraps Linuxbrew in CentOS 5. Use it (at your own risk) as a guide for installing CentOS 5 on actual CentOS 5 systems.
 
 ```Dockerfile
