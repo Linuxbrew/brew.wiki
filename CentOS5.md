@@ -59,7 +59,6 @@ Here is a Docker file that bootstraps Linuxbrew in CentOS 5. Use it (at your own
 ##   Bootstrap openssl, curl, git, file, which, xz, bzip2, tar, and (portable-)ruby
 ##   Sources for curl and (portable-)ruby have to be copied in
 FROM centos:5
-LABEL creator="Shaun Jackman <sjackman@gmail.com>"
 LABEL maintainer="Maxim Belkin <maxim.belkin@gmail.com>"
 LABEL name="Linuxbrew/centos5"
 
