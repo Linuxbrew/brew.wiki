@@ -167,9 +167,7 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo gettext.tar.gz https://ftp.gnu.o
                    --without-cvs \
                    --without-xz \
     && make \
-    && make -j1 install \
-    && cd gettext-tools \
-    && make -j1 install \
+    && make -j 1 install \
     && cd .. \
     && rm -rf gettext-src gettext.tar.gz
 
