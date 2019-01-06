@@ -243,7 +243,7 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo portable-ruby.tar.gz \
 ## Stage 2
 ##   Install Linuxbrew
 ## We're using this stage in order to:
-##   1. make sure we do not depend on system {make,wget,gcc,perl}
+##   1. make sure we do not depend on system's {make,wget,gcc,perl}
 ##   2. slim-down the image
 FROM centos:5
 
