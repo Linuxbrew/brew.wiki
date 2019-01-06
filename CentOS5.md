@@ -56,8 +56,8 @@ Here is a Docker file that bootstraps Linuxbrew in CentOS 5. Use it (at your own
 
 ```Dockerfile
 ## STAGE 1
-##   Bootstrap openssl, curl, git, file, which, xz, bzip2, tar, and (portable-)ruby
-##   Sources for curl and (portable-)ruby have to be copied in
+##   Bootstrap openssl, curl, git, file, which, xz, bzip2, tar, and portable-ruby
+##   Source for curl is copied in
 FROM centos:5
 LABEL maintainer="Maxim Belkin <maxim.belkin@gmail.com>"
 LABEL name="Linuxbrew/centos5"
@@ -67,8 +67,8 @@ RUN sed -i \
     '/^mirrorlist=/d; s|^#\(baseurl=http://\).*/\([^/]*\)/\$basearch/$|\1vault.centos.org/5.11/\2/$basearch|' \
     /etc/yum.repos.d/{CentOS-Base.repo,libselinux.repo}
 
-RUN yum install -y {make,sudo,wget,gcc,gcc44,gcc44-c++,perl,gettext,file}.x86_64 \
-    {zlib-devel,cpio,expat-devel,gettext-devel}.x86_64 \
+# perl,gettext,expat-devel
+RUN yum install -y {make,wget,gcc,perl}.x86_64 \
 	&& yum clean all
 
 RUN localedef -i en_US -f UTF-8 en_US.UTF-8 \
@@ -80,21 +80,30 @@ WORKDIR /home/linuxbrew
 ENV SHELL=/bin/bash \
 	USER=linuxbrew
 
-# Bootstrap openssl
+RUN wget --no-check-certificate -O zlib.tar.gz https://zlib.net/zlib-1.2.11.tar.gz \
+    && mkdir zlib-src \
+    && tar -xf zlib.tar.gz -C zlib-src --strip-components=1 \
+    && cd zlib-src \
+    && ./configure --prefix=/home/linuxbrew/bootstrap/zlib \
+    && make install
+
+# Bootstrap openssl (requires perl)
 RUN wget -qO openssl.tar.gz https://www.openssl.org/source/openssl-1.0.2q.tar.gz \
     && mkdir -p openssl-src \
     && tar -xf openssl.tar.gz -C openssl-src --strip-components=1 \
     && cd openssl-src \
     && ./config --prefix=/home/linuxbrew/bootstrap/openssl \
             --openssldir=/home/linuxbrew/bootstrap/openssl \
-            shared zlib \
+            shared \
+            --with-zlib-lib=/home/linuxbrew/bootstrap/zlib/lib \
+            --with-zlib-include=/home/linuxbrew/bootstrap/zlib/include \
     && make \
     && make test \
     && make install \
     && cd .. \
     && rm -rf openssl.tar.gz openssl-src
 
-# Bootstrap curl.
+# Bootstrap curl
 COPY --chown=linuxbrew:linuxbrew curl-7.63.0.tar.gz /home/linuxbrew/curl.tar.gz
 RUN cd /home/linuxbrew \
     && mkdir -p curl-src \
@@ -107,6 +116,7 @@ RUN cd /home/linuxbrew \
     && make install \
     && cd .. \
     && rm -rf curl.tar.gz curl-src
+
 
 # Bootstrap xz
 RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo xz.tar.gz https://downloads.sourceforge.net/project/lzmautils/xz-5.2.4.tar.gz \
@@ -130,7 +140,7 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo bzip2.tar.gz https://ftp.osuosl.
     && rm -rf bzip2-src bzip2.tar.gz
 
 # Bootstrap tar
-RUN /home/linuxbrew/bootstrap/curl/bin/curl -o tar.tar.gz https://ftp.gnu.org/gnu/tar/tar-1.31.tar.gz \
+RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo tar.tar.gz https://ftp.gnu.org/gnu/tar/tar-1.31.tar.gz \
     && mkdir -p tar-src \
     && tar -xf tar.tar.gz -C tar-src --strip-components=1 \
     && cd tar-src \
@@ -142,15 +152,55 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -o tar.tar.gz https://ftp.gnu.org/gn
     && cd .. \
     && rm -rf tar-src tar.tar.gz
 
+RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo gettext.tar.gz https://ftp.gnu.org/gnu/gettext/gettext-0.19.8.1.tar.xz \
+    && mkdir -p gettext-src \
+    && /home/linuxbrew/bootstrap/tar/bin/tar -xf gettext.tar.gz -C gettext-src --strip-components=1 \
+    && cd gettext-src \
+    && ./configure --prefix=/home/linuxbrew/bootstrap/gettext \
+                   --with-included-gettext \
+                   --with-included-glib \
+                   --with-included-libcroco \
+                   --with-included-libunistring \
+                   --with-emacs \
+                   --disable-java \
+                   --disable-csharp \
+                   --without-git \
+                   --without-cvs \
+                   --without-xz \
+    && make \
+    && make -j1 install \
+    && cd gettext-tools \
+    && make -j1 install \
+    && cd .. \
+    && rm -rf gettext-src gettext.tar.gz
+
+#   RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo perl.tar.gz https://www.cpan.org/src/5.0/perl-5.28.1.tar.gz \
+#       && mkdir -p perl-src \
+#       && tar -xf perl.tar.gz -C perl-src --strip-components=1 \
+#       && cd perl-src \
+#       && ./Configure \
+#             -des \
+#             -Dprefix=/home/linuxbrew/bootstrap/perl \
+#             -Dprivlib=/home/linuxbrew/bootstrap/perl/lib/perl5/5.28.1 \
+#             -Dsitelib=/home/linuxbrew/bootstrap/perl/lib/perl5/site_perl/5.28.1 \
+#             -Duseshrplib \
+#             -Duselargefiles \
+#             -Dusethreads \
+#       && make \
+#       && make install
 
 # Bootstrap git
 RUN wget -qO git.tar.gz https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.19.2.tar.gz \
-    && mkdir -p git-src \
+    && mkdir git-src \
     && tar -xf git.tar.gz -C git-src --strip-components=1 \
     && cd git-src \
     && ./configure --prefix=/home/linuxbrew/bootstrap/git \
        --with-openssl=/home/linuxbrew/bootstrap/openssl \
        --with-curl=/home/linuxbrew/bootstrap/curl \
+       --with-zlib=/home/linuxbrew/bootstrap/zlib \
+       --with-sane-tool-path=/home/linuxbrew/bootstrap/gettext/bin \
+       --without-expat \
+       --without-tcltk \
     && make \
     && make install \
     && cd .. \
@@ -170,7 +220,7 @@ RUN wget -qO libmagic.tar.gz ftp://ftp.astron.com/pub/file/file-5.35.tar.gz \
     && rm -rf libmagic-src libmagic.tar.gz
 
 # Bootstrap which
-RUN /home/linuxbrew/bootstrap/curl/bin/curl -o which.tar.gz https://carlowood.github.io/which/which-2.21.tar.gz \
+RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo which.tar.gz https://carlowood.github.io/which/which-2.21.tar.gz \
     && mkdir -p which-src \
     && tar -xf which.tar.gz -C which-src --strip-components=1 \
     && cd which-src \
@@ -181,7 +231,7 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -o which.tar.gz https://carlowood.gi
     && rm -rf which-src which.tar.gz
 
 # Bootstrap patch
-RUN /home/linuxbrew/bootstrap/curl/bin/curl -o patch.tar.xz https://ftp.gnu.org/gnu/patch/patch-2.7.6.tar.xz \
+RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo patch.tar.xz https://ftp.gnu.org/gnu/patch/patch-2.7.6.tar.xz \
     && mkdir -p patch-src \
     && /home/linuxbrew/bootstrap/tar/bin/tar -xf patch.tar.xz -C patch-src --strip-components=1 \
     && cd patch-src \
@@ -191,7 +241,7 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -o patch.tar.xz https://ftp.gnu.org/
     && rm -rf patch-src patch.tar.xz
 
 # Bootstrap make
-RUN /home/linuxbrew/bootstrap/curl/bin/curl -o make.tar.bz2 https://ftp.gnu.org/gnu/make/make-4.2.1.tar.bz2 \
+RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo make.tar.bz2 https://ftp.gnu.org/gnu/make/make-4.2.1.tar.bz2 \
     && mkdir -p make-src \
     && /home/linuxbrew/bootstrap/tar/bin/tar -xf make.tar.bz2 -C make-src --strip-components=1 \
     && cd make-src \
@@ -202,17 +252,20 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -o make.tar.bz2 https://ftp.gnu.org/
 
 # Download and extract portable-ruby for Linux x86_64 from
 # https://homebrew.bintray.com/bottles-portable-ruby
-COPY --chown=linuxbrew:linuxbrew portable-ruby /home/linuxbrew/bootstrap/portable-ruby
-RUN ln -s 2.3.3_2 /home/linuxbrew/bootstrap/portable-ruby/current
+RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo portable-ruby.tar.gz \
+     https://homebrew.bintray.com/bottles-portable-ruby/portable-ruby-2.3.3_2.x86_64_linux.bottle.tar.gz \
+     && /home/linuxbrew/bootstrap/tar/bin/tar -xf portable-ruby.tar.gz -C /home/linuxbrew/bootstrap \
+     && ln -s 2.3.3_2 /home/linuxbrew/bootstrap/portable-ruby/current
 
 
 ## Stage 2
 ##   Install Linuxbrew
+## We're using this stage in order to:
+##   1. make sure we do not depend on system {make,wget,gcc,perl}
+##   2. slim-down the image
 FROM centos:5
 
 COPY --from=0 /etc/yum.repos.d /etc/yum.repos.d
-RUN yum install -y sudo \
-    && yum clean all
 
 RUN localedef -i en_US -f UTF-8 en_US.UTF-8 \
     && useradd -m -s /bin/bash linuxbrew \
@@ -232,6 +285,7 @@ ENV PATH=/home/linuxbrew/bootstrap/libmagic/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/openssl/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/curl/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/git/bin:$PATH
+ENV PATH=/home/linuxbrew/bootstrap/gettext/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/portable-ruby/current/bin:$PATH
 ENV PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:$PATH
 
@@ -297,10 +351,12 @@ RUN unset HOMEBREW_DEVELOPER
 
 RUN brew update
 RUN brew install make && ( export HOMEBREW_NO_ENV_FILTERING=1; brew tests || true ) && brew remove make
+## Consider removing `portable-*` formulae
 
 
 ## Stage 3
 ##   Clean up
+## We're using this stage only to get rid off Homebrew cache.
 FROM centos:5
 
 COPY --from=0 /etc/yum.repos.d /etc/yum.repos.d
@@ -319,6 +375,8 @@ USER linuxbrew
 WORKDIR /home/linuxbrew
 ENV SHELL=/bin/bash \
     USER=linuxbrew
+
+RUN mkdir -p /home/linuxbrew/.cache/Homebrew
 
 ENV PATH=/home/linuxbrew/bootstrap/which/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/patch/bin:$PATH
