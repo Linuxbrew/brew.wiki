@@ -67,7 +67,6 @@ RUN sed -i \
     '/^mirrorlist=/d; s|^#\(baseurl=http://\).*/\([^/]*\)/\$basearch/$|\1vault.centos.org/5.11/\2/$basearch|' \
     /etc/yum.repos.d/{CentOS-Base.repo,libselinux.repo}
 
-# perl,gettext,expat-devel
 RUN yum install -y {make,wget,gcc,perl}.x86_64 \
 	&& yum clean all
 
