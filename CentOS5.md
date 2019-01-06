@@ -173,21 +173,6 @@ RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo gettext.tar.gz https://ftp.gnu.o
     && cd .. \
     && rm -rf gettext-src gettext.tar.gz
 
-#   RUN /home/linuxbrew/bootstrap/curl/bin/curl -Lo perl.tar.gz https://www.cpan.org/src/5.0/perl-5.28.1.tar.gz \
-#       && mkdir -p perl-src \
-#       && tar -xf perl.tar.gz -C perl-src --strip-components=1 \
-#       && cd perl-src \
-#       && ./Configure \
-#             -des \
-#             -Dprefix=/home/linuxbrew/bootstrap/perl \
-#             -Dprivlib=/home/linuxbrew/bootstrap/perl/lib/perl5/5.28.1 \
-#             -Dsitelib=/home/linuxbrew/bootstrap/perl/lib/perl5/site_perl/5.28.1 \
-#             -Duseshrplib \
-#             -Duselargefiles \
-#             -Dusethreads \
-#       && make \
-#       && make install
-
 # Bootstrap git
 RUN wget -qO git.tar.gz https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.19.2.tar.gz \
     && mkdir git-src \
