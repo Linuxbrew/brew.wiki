@@ -309,31 +309,29 @@ RUN brew tap linuxbrew/xorg
 RUN sed -i 's|\$(which make)|/home/linuxbrew/bootstrap/make/bin/make|' \
           /home/linuxbrew/.linuxbrew/Homebrew/Library/Homebrew/shims/linux/super/make
 
-RUN brew install -s autoconf # (to make sure we don't have '/usr/bin/perl' in autoreconf)
-RUN brew install -s automake # (to make sure we don't have '/usr/bin/perl' in aclocal)
-RUN brew install -s libtool  # (to get rid of @@HOMEBREW_@@ stuff in glibtoolize)
-
 # for portable-openssl
 RUN ln -s /home/linuxbrew/.linuxbrew/bin/perl \
     /home/linuxbrew/.linuxbrew/Homebrew/Library/Homebrew/shims/linux/super
 
-RUN brew install -s portable-ncurses
-RUN brew install -s portable-readline
-RUN brew install -s portable-libyaml
-RUN brew install -s portable-openssl
-RUN brew install -s portable-ruby
+ # (to make sure we don't have '/usr/bin/perl' in autoreconf)
+ # (to make sure we don't have '/usr/bin/perl' in aclocal)
+ # (to get rid of @@HOMEBREW_@@ stuff in glibtoolize)
+RUN brew install -s autoconf automake libtool # automake depends on autoconf
 
-RUN cp -a $(brew --cellar)/portable-ruby /home/linuxbrew/.linuxbrew/Homebrew/Library/Homebrew/vendor
-RUN ln -s 2.3.7 /home/linuxbrew/.linuxbrew/Homebrew/Library/Homebrew/vendor/portable-ruby/current
+RUN    brew install -s portable-ruby \
+    && cp -a $(brew --cellar)/portable-ruby /home/linuxbrew/.linuxbrew/Homebrew/Library/Homebrew/vendor \
+    && ln -s 2.3.7 /home/linuxbrew/.linuxbrew/Homebrew/Library/Homebrew/vendor/portable-ruby/current \
+    && brew remove portable-ruby portable-ncurses portable-readline portable-libyaml portable-openssl
 
 RUN unset HOMEBREW_RUBY_PATH ## HOMEBREW_FORCE_VENDOR_RUBY is set automatically
 RUN unset HOMEBREW_GIT_PATH  ## HOMEBREW_FORCE_BREWED_GIT  is set automatically
 RUN unset HOMEBREW_CURL_PATH ##
 RUN unset HOMEBREW_DEVELOPER
 
-RUN brew update
-RUN brew install make && ( export HOMEBREW_NO_ENV_FILTERING=1; brew tests || true ) && brew remove make
-## Consider removing `portable-*` formulae
+RUN    brew update \
+    && brew install make \
+    && ( export HOMEBREW_NO_ENV_FILTERING=1; brew tests || true ) \
+    && brew remove make shellcheck makedepend
 
 
 ## Stage 3
@@ -341,7 +339,10 @@ RUN brew install make && ( export HOMEBREW_NO_ENV_FILTERING=1; brew tests || tru
 ## We're using this stage only to get rid off Homebrew cache.
 FROM centos:5
 
-COPY --from=0 /etc/yum.repos.d /etc/yum.repos.d
+# Fix yum. CentOS 5 is end-of-life as of 2017-03-31.
+RUN sed -i \
+    '/^mirrorlist=/d; s|^#\(baseurl=http://\).*/\([^/]*\)/\$basearch/$|\1vault.centos.org/5.11/\2/$basearch|' \
+    /etc/yum.repos.d/{CentOS-Base.repo,libselinux.repo}
 
 RUN yum install -y sudo \
     && yum clean all
@@ -360,6 +361,7 @@ ENV SHELL=/bin/bash \
 
 RUN mkdir -p /home/linuxbrew/.cache/Homebrew
 
+ENV HOMEBREW_EDITOR=vi
 ENV PATH=/home/linuxbrew/bootstrap/which/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/patch/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/xz/bin:$PATH
