@@ -1,4 +1,4 @@
-Github and Bintray require the TLS v1.2, and CentOS 5 has only version 1.1. Therefore, we have to bootstrap OpenSSL, curl, git, and many other things (and employ couple of tricks). These instructions are only to help you get up and running with .
+Github and Bintray require the TLS v1.2, and CentOS 5 has only version 1.1. Therefore, we have to bootstrap OpenSSL, curl, git, and many other things (and employ couple of tricks). These instructions are only to help you get up and running with Linuxbrew on CentOS 5.
 
 # Install Linuxbrew on CentOS 5 using Docker
 
