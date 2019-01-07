@@ -8,7 +8,7 @@ docker run -it --name=linuxbrew-centos5 linuxbrew-centos5
 ```
 
 # Dockerfile
-Here is a Docker file that bootstraps Linuxbrew on CentOS 5. Use it (at your own risk) as a guide for installing CentOS 5 on an actual CentOS 5 system.
+Here is a Docker file that bootstraps Linuxbrew on CentOS 5. Use it (at your own risk) as a guide for installing Linuxbrew on an actual CentOS 5 system.
 
 ```Dockerfile
 ## STAGE 1
