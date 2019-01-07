@@ -7,51 +7,7 @@ docker build -t linuxbrew-centos5 https://raw.githubusercontent.com/Linuxbrew/do
 docker run -it --name=linuxbrew-centos5 linuxbrew-centos5
 ```
 
-# Install Linuxbrew on CentOS 5
-
-```sh
-# Fix yum. CentOS 5 is end-of-life as of 2017-03-31
-sed -i \
-'/^mirrorlist=/d; s|^#\(baseurl=http://\).*/\([^/]*\)/\$basearch/$|\1vault.centos.org/5.11/\2/$basearch|' \
-/etc/yum.repos.d/{CentOS-Base.repo,libselinux.repo}
-
-# Install dependencies of Linuxbrew
-yum install -y curl gcc gcc44 gcc44-c++ make sudo which && yum clean all
-
-# Create the Linuxbrew user
-useradd -m -s /bin/bash linuxbrew
-echo 'linuxbrew ALL=(ALL) NOPASSWD:ALL' >>/etc/sudoers
-su -l linuxbrew
-
-# Install Linuxbrew // this step currently fails (Jan 2, 2019)
-PATH=$HOME/.linuxbrew/bin:$HOME/.linuxbrew/sbin:$PATH
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
-
-# Create symlinks for GCC 4.4
-ln -s /usr/bin/gcc44 ~/.linuxbrew/bin/gcc-4.4
-ln -s /usr/bin/g++44 ~/.linuxbrew/bin/g++-4.4
-
-# Install a recent version of file that supports --print0
-HOMEBREW_BUILD_FROM_SOURCE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install file-formula
-
-# Install dependencies of Linuxbrew
-brew install gcc git
-brew test gcc
-
-# Update Linuxbrew
-brew update
-brew doctor
-```
-
-## Dealing with locale errors
-If GCC fails to install due to locale issues, retry after setting the following:
-```sh
-LC_ALL=en_US.UTF-8
-LANG=en_US.UTF-8
-LANGUAGE=en_US.UTF-8
-```
-
-# Dockerfile example
+# Dockerfile
 Here is a Docker file that bootstraps Linuxbrew on CentOS 5. Use it (at your own risk) as a guide for installing CentOS 5 on an actual CentOS 5 system.
 
 ```Dockerfile
@@ -373,4 +329,12 @@ ENV PATH=/home/linuxbrew/bootstrap/curl/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/git/bin:$PATH
 ENV PATH=/home/linuxbrew/bootstrap/portable-ruby/current/bin:$PATH
 ENV PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:$PATH
+```
+
+## Dealing with locale errors
+If GCC fails to install due to locale issues, retry after setting the following:
+```sh
+LC_ALL=en_US.UTF-8
+LANG=en_US.UTF-8
+LANGUAGE=en_US.UTF-8
 ```
