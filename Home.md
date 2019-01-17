@@ -29,4 +29,4 @@
 ## Outdated information
 * [Standalone Installation](Standalone-Installation)
 * [Symlink GCC](Symlink-GCC)
-* [CentOS 5](CentOS5)
+* [CentOS 5](CentOS-5)
